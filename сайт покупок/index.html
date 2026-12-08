@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StyleShop — Интернет-магазин одежды</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header__inner">
+      <a href="#" class="logo">StyleShop</a>
+      <input type="search" class="search" placeholder="Поиск товаров...">
+      <div class="header__actions">
+        <a href="#" class="icon-link">Избранное</a>
+        <button type="button" class="icon-link cart-trigger" id="openCart">
+          Корзина (<span id="cartCount">0</span>)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Баннер -->
+    <section class="hero">
+      <div class="hero__content">
+        <span class="hero__tag">Новинка сезона</span>
+        <h1>Стиль, который вдохновляет</h1>
+        <p>Современная одежда для ярких людей</p>
+        <a href="#catalog" class="btn btn--primary">Смотреть коллекцию →</a>
+      </div>
+    </section>
+
+    <!-- Основной блок: фильтры + каталог -->
+    <div class="catalog-layout" id="catalog">
+      <!-- Боковая панель фильтров -->
+      <aside class="sidebar">
+        <h3>Категории</h3>
+        <ul class="category-list">
+          <li><a href="#" class="active">Женская одежда</a></li>
+          <li><a href="#">Мужская одежда</a></li>
+          <li><a href="#">Обувь</a></li>
+          <li><a href="#">Аксессуары</a></li>
+        </ul>
+
+        <div class="filter-group">
+          <h4>Цена, ₽</h4>
+          <div class="price-inputs">
+            <input type="number" value="1000" aria-label="Минимальная цена">
+            <input type="number" value="15000" aria-label="Максимальная цена">
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <h4>Размер</h4>
+          <div class="sizes">
+            <button type="button" class="size-btn">XS</button>
+            <button type="button" class="size-btn active">S</button>
+            <button type="button" class="size-btn">M</button>
+            <button type="button" class="size-btn">L</button>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn--primary btn--full">Применить фильтры</button>
+        <button type="button" class="btn btn--ghost btn--full">Сбросить</button>
+      </aside>
+
+      <!-- Сетка товаров -->
+      <section class="products">
+        <h2>Популярные товары</h2>
+        <div class="products__grid">
+
+          <!-- Карточка 1 -->
+          <article class="card" data-discount="-20%">
+            <div class="card__img-wrap">
+              <a href="#product-1" class="card__img-link">
+                <img src="https://unsplash.com" alt="Пальто классическое">
+              </a>
+            </div>
+            <div class="card__body">
+              <h3 class="card__title">Пальто классическое</h3>
+              <div class="card__prices">
+                <span class="price-new">6 990 ₽</span>
+                <span class="price-old">8 700 ₽</span>
+              </div>
+              <button type="button" class="btn btn--card" data-name="Пальто классическое" data-price="6990">В корзину</button>
+            </div>
+          </article>
+
+          <!-- Карточка 2 -->
+          <article class="card">
+            <div class="card__img-wrap">
+              <a href="#product-2" class="card__img-link">
+                <img src="https://unsplash.com" alt="Худи оверсайз">
+              </a>
+            </div>
+            <div class="card__body">
+              <h3 class="card__title">Худи оверсайз</h3>
+              <div class="card__prices">
+                <span class="price-new">3 190 ₽</span>
+              </div>
+              <button type="button" class="btn btn--card" data-name="Худи оверсайз" data-price="3190">В корзину</button>
+            </div>
+          </article>
+
+          <!-- Карточка 3 -->
+          <article class="card" data-discount="-15%">
+            <div class="card__img-wrap">
+              <a href="#product-3" class="card__img-link">
+                <img src="https://unsplash.com" alt="Платье вечернее">
+              </a>
+            </div>
+            <div class="card__body">
+              <h3 class="card__title">Платье вечернее</h3>
+              <div class="card__prices">
+                <span class="price-new">4 990 ₽</span>
+                <span class="price-old">5 890 ₽</span>
+              </div>
+              <button type="button" class="btn btn--card" data-name="Платье вечернее" data-price="4990">В корзину</button>
+            </div>
+          </article>
+
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Модальное окно корзины -->
+  <div class="cart-modal" id="cartModal">
+    <div class="cart-modal__content">
+      <div class="cart-modal__header">
+        <h3>Ваша корзина</h3>
+        <button type="button" class="close-btn" id="closeCart">&times;</button>
+      </div>
+      <div class="cart-modal__items" id="cartItems">
+        <p class="empty-msg">Корзина пока пуста</p>
+      </div>
+      <div class="cart-modal__footer">
+        <div class="cart-total">Итого: <span id="cartTotal">0</span> ₽</div>
+        <button type="button" class="btn btn--primary btn--full" id="checkoutBtn">Оформить заказ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Подключаем логику корзины -->
+  <script src="script.js"></script>
+</body>
+</html>
