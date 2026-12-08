@@ -17,6 +17,7 @@ html {
 
 body {
   margin: 0;
+  padding: 0 22px;
   background: var(--bg);
   color: var(--ink);
   font: 14px Arial, Helvetica, sans-serif;
@@ -32,33 +33,31 @@ input {
   font: inherit;
 }
 
-/* Шапка строго по центру */
+/* Белая плашка шапки по центру (ограниченная по ширине) */
 .header {
+  max-width: 1116px;
+  margin: 16px auto 0;
   background: #fff;
-  border-bottom: 1px solid var(--line);
+  border: 1px solid var(--line);
+  border-radius: 13px 13px 0 0;
 }
 
 .header-inner {
-  max-width: 1160px;
-  margin: 0 auto;
-  padding: 18px 22px;
+  padding: 18px 28px;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  text-align: center;
-  gap: 14px;
+  flex-wrap: wrap;
+  gap: 28px;
 }
 
 .brand {
   display: flex;
   align-items: center;
-  justify-content: center;
   gap: 10px;
   font-size: 17px;
   font-weight: 700;
   white-space: nowrap;
-  text-align: left;
 }
 
 .brand-icon {
@@ -91,7 +90,7 @@ input {
 
 .city small {
   display: block;
-  margin: 4px 0 0 0;
+  margin: 4px 0 0 21px;
   color: var(--muted);
   font-size: 10px;
 }
@@ -100,7 +99,6 @@ input {
   display: flex;
   width: 100%;
   max-width: 390px;
-  margin: 0 auto;
 }
 
 .search input {
@@ -131,17 +129,21 @@ input {
   border-radius: 0 7px 7px 0;
 }
 
-/* Верхнее меню по центру */
+/* Белая плашка верхнего меню по центру */
 .nav {
+  max-width: 1116px;
+  margin: 0 auto;
   min-height: 45px;
-  padding: 0 22px;
+  padding: 0 28px;
   display: flex;
   align-items: stretch;
   justify-content: center;
   flex-wrap: wrap;
   gap: 29px;
   background: white;
-  border-bottom: 1px solid var(--line);
+  border: 1px solid var(--line);
+  border-top: 0;
+  border-radius: 0 0 13px 13px;
 }
 
 .nav a {
@@ -161,9 +163,9 @@ input {
 
 /* Основной контейнер */
 .wrap {
-  max-width: 1160px;
-  margin: 28px auto;
-  padding: 0 22px;
+  max-width: 1116px;
+  margin: 24px auto;
+  padding: 0;
 }
 
 .welcome {
@@ -530,17 +532,19 @@ h2 {
   font-size: 12px;
 }
 
-/* Футер по центру */
+/* Белая плашка футера по центру */
 .footer {
-  margin-top: 30px;
-  padding: 25px max(calc((100% - 1116px) / 2), 22px);
+  max-width: 1116px;
+  margin: 30px auto 0;
+  padding: 25px 28px;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   justify-items: center;
   text-align: center;
   gap: 25px;
   background: #fff;
-  border-top: 1px solid var(--line);
+  border: 1px solid var(--line);
+  border-radius: 13px;
 }
 
 .footer p,
@@ -563,7 +567,7 @@ h2 {
 }
 
 .copyright {
-  padding: 13px;
+  padding: 15px;
   text-align: center;
   color: #a4adba;
   font-size: 9px;
@@ -640,18 +644,22 @@ h2 {
 }
 
 @media (max-width: 650px) {
+  body {
+    padding: 0 14px;
+  }
   .header-inner {
+    padding: 16px;
     gap: 13px;
   }
   .search {
     max-width: none;
   }
   .nav {
+    padding: 0 16px;
     gap: 18px;
   }
   .wrap {
     margin: 18px auto;
-    padding: 0 14px;
   }
   .welcome {
     grid-template-columns: 1fr;
