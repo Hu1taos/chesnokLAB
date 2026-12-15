@@ -60,7 +60,111 @@
       </div>
     </div>
   </header>
+      <!-- ПРОМО-БАННЕРЫ (3 карточки) -->
+    <section class="promo-grid">
+      <!-- Карточка 1: Новая коллекция -->
+      <div class="promo-card promo-card--pink">
+        <div class="promo-card__content">
+          <h3>Новая коллекция</h3>
+          <p>Весна 2025</p>
+          <a href="#catalog" class="promo-btn">Смотреть →</a>
+        </div>
+        <img
+          src="img/promo-1.jpg"
+          onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://w3.org width=%22220%22 height=%22220%22 viewBox=%220 0 220 220%22><circle cx=%22130%22 cy=%2285%22 r=%2238%22 fill=%22%23f48fb1%22/><path d=%22M70 220 C70 155 190 155 190 220 Z%22 fill=%22%23e91e63%22/></svg>';"
+          alt="Новая коллекция"
+          class="promo-card__img"
+        >
+      </div>
 
+      <!-- Карточка 2: Скидки до 50% -->
+      <div class="promo-card promo-card--light">
+        <div class="promo-card__content">
+          <h3>Скидки<br><span class="promo-accent">до 50%</span></h3>
+          <p>На избранные товары</p>
+          <a href="#catalog" class="promo-btn">К покупкам →</a>
+        </div>
+        <img
+          src="img/promo-2.jpg"
+          onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://w3.org width=%22220%22 height=%22220%22 viewBox=%220 0 220 220%22><rect x=%2285%22 y=%2275%22 width=%2285%22 height=%22115%22 rx=%228%22 fill=%22%23ec407a%22/><path d=%22M105 75 C105 45 150 45 150 75%22 fill=%22none%22 stroke=%22%23ad1457%22 stroke-width=%226%22/></svg>';"
+          alt="Скидки до 50%"
+          class="promo-card__img"
+        >
+      </div>
+
+      <!-- Карточка 3: Аксессуары -->
+      <div class="promo-card promo-card--beige">
+        <div class="promo-card__content">
+          <h3>Аксессуары</h3>
+          <p>Завершают образ</p>
+          <a href="#catalog" class="promo-btn">Выбрать →</a>
+        </div>
+        <img
+          src="img/promo-3.jpg"
+          onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://w3.org width=%22220%22 height=%22220%22 viewBox=%220 0 220 220%22><rect x=%2275%22 y=%2295%22 width=%22105%22 height=%2285%22 rx=%2214%22 fill=%22%23d7ccc8%22 stroke=%22%238d6e63%22 stroke-width=%224%22/><path d=%22M102 95 C102 55 153 55 153 95%22 fill=%22none%22 stroke=%22%238d6e63%22 stroke-width=%226%22/></svg>';"
+          alt="Аксессуары"
+          class="promo-card__img"
+        >
+      </div>
+    </section>
+
+    <!-- ПОЛОСА ПРЕИМУЩЕСТВ (4 пункта) -->
+    <section class="features">
+      <div class="feature-item">
+        <div class="feature-item__icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="1" y="3" width="15" height="13" rx="2"/>
+            <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/>
+            <circle cx="5.5" cy="18.5" r="2.5"/>
+            <circle cx="18.5" cy="18.5" r="2.5"/>
+          </svg>
+        </div>
+        <div>
+          <h4 class="feature-item__title">Бесплатная доставка</h4>
+          <p class="feature-item__desc">При заказе от 5 000 ₽</p>
+        </div>
+      </div>
+
+      <div class="feature-item">
+        <div class="feature-item__icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <polyline points="9 12 11 14 15 10"/>
+          </svg>
+        </div>
+        <div>
+          <h4 class="feature-item__title">Гарантия качества</h4>
+          <p class="feature-item__desc">Только проверенные бренды</p>
+        </div>
+      </div>
+
+      <div class="feature-item">
+        <div class="feature-item__icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="1 4 1 10 7 10"/>
+            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
+          </svg>
+        </div>
+        <div>
+          <h4 class="feature-item__title">Легкий возврат</h4>
+          <p class="feature-item__desc">В течение 14 дней</p>
+        </div>
+      </div>
+
+      <div class="feature-item">
+        <div class="feature-item__icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 18v-6a9 9 0 0 1 18 0v6"/>
+            <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>
+          </svg>
+        </div>
+        <div>
+          <h4 class="feature-item__title">Поддержка 24/7</h4>
+          <p class="feature-item__desc">Всегда на связи</p>
+        </div>
+      </div>
+    </section>
+  
   <main class="container">
     <!-- Главный баннер -->
     <section class="hero">
