@@ -1,316 +1,253 @@
-const MOVIES = [
+// Генератор SVG-обложек
+function makeCover(title, author, bg1, bg2, accent) {
+  const svg = `
+    <svg xmlns="http://www.w3.org/2000/svg" width="300" height="400" viewBox="0 0 300 400">
+      <defs>
+        <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="${bg1}"/>
+          <stop offset="100%" stop-color="${bg2}"/>
+        </linearGradient>
+      </defs>
+      <rect width="300" height="400" fill="url(#g)"/>
+      <rect x="18" y="18" width="264" height="364" rx="12" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="2"/>
+      <circle cx="150" cy="185" r="68" fill="${accent}" opacity="0.22"/>
+      <text x="34" y="64" fill="rgba(255,255,255,0.85)" font-family="sans-serif" font-size="14" font-weight="600">${author.toUpperCase()}</text>
+      <foreignObject x="34" y="92" width="232" height="190">
+        <div xmlns="http://www.w3.org/1999/xhtml" style="color:#fff;font-family:sans-serif;font-size:28px;font-weight:800;line-height:1.2;">
+          ${title}
+        </div>
+      </foreignObject>
+      <rect x="34" y="330" width="90" height="6" rx="3" fill="${accent}"/>
+      <text x="34" y="362" fill="rgba(255,255,255,0.75)" font-family="sans-serif" font-size="13">BOOKLAB EDITION</text>
+    </svg>`;
+  return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+}
+
+const books = [
   {
     id: 1,
-    title: "Тень города",
-    year: 2025,
-    genre: "Триллер, Детектив",
-    type: "Фильмы",
-    tags: ["Фильмы", "Популярное"],
-    badgeText: "8.7",
-    badgeClass: "badge--rating",
-    is4k: true,
-    hasSub: true,
-    isFree: false,
-    icon: "🌃",
-    desc: "Опытный следователь расследует серию загадочных исчезновений в ночном мегаполисе, где каждая улика ведёт к закрытому клубу."
+    title: "Атомные привычки",
+    author: "Джеймс Клир",
+    year: 2024,
+    category: "Саморазвитие",
+    rating: "4.9",
+    badge: "Хит продаж",
+    price: 790,
+    desc: "Как приобрести хорошие привычки и избавиться от плохих. Практическое руководство о том, как маленькие ежедневные изменения приводят к выдающимся результатам.",
+    cover: makeCover("Атомные привычки", "Джеймс Клир", "#D97706", "#92400E", "#FEF3C7")
   },
   {
     id: 2,
-    title: "Код времени",
-    year: 2026,
-    genre: "Фантастика",
-    type: "Фильмы",
-    tags: ["Фильмы", "Новинки", "Фантастика", "Популярное"],
-    badgeText: "Новинка",
-    badgeClass: "badge--new",
-    is4k: true,
-    hasSub: true,
-    isFree: true,
-    icon: "⏳",
-    desc: "Молодой физик обнаруживает алгоритм, позволяющий отправлять короткие сообщения на 24 часа в прошлое."
+    title: "Глубокая работа",
+    author: "Кэл Ньюпорт",
+    year: 2023,
+    category: "Саморазвитие",
+    rating: "4.8",
+    badge: "Новинка",
+    price: 690,
+    desc: "Правила фокусированного успеха в мире, полном отвлекающих факторов. Учитесь концентрироваться на сложных задачах без выгорания.",
+    cover: makeCover("Глубокая работа", "Кэл Ньюпорт", "#0F766E", "#115E59", "#99F6E4")
   },
   {
     id: 3,
-    title: "Лесной рубеж",
+    title: "Искусство быть собой",
+    author: "Сьюзан Кейн",
     year: 2024,
-    genre: "Приключения, Драма",
-    type: "Фильмы",
-    tags: ["Фильмы", "Популярное"],
-    badgeText: "9.1",
-    badgeClass: "badge--rating",
-    is4k: true,
-    hasSub: false,
-    isFree: true,
-    icon: "🌲",
-    desc: "История спасательного отряда в сибирской тайге, которому предстоит вывести группу туристов из зоны лесного пожара."
+    category: "Психология",
+    rating: "4.7",
+    badge: "Выбор редакции",
+    price: 750,
+    desc: "Глубокий взгляд на внутреннюю силу, эмоциональный интеллект и умение сохранять баланс в современном ритме жизни.",
+    cover: makeCover("Искусство быть собой", "Сьюзан Кейн", "#BE185D", "#831843", "#FBCFE8")
   },
   {
     id: 4,
-    title: "Ночной экспресс",
-    year: 2025,
-    genre: "Боевик",
-    type: "Фильмы",
-    tags: ["Фильмы", "Боевики"],
-    badgeText: "8.2",
-    badgeClass: "badge--rating",
-    is4k: false,
-    hasSub: true,
-    isFree: true,
-    icon: "🚄",
-    desc: "Скоростной поезд пересекает континент, но на борту оказывается похищенный цифровой ключ от банковской системы."
+    title: "Цифровой минимализм",
+    author: "Кэл Ньюпорт",
+    year: 2023,
+    category: "Психология",
+    rating: "4.8",
+    badge: "-20%",
+    price: 640,
+    desc: "Философия осознанного использования технологий. Как вернуть себе свободное время и ясность ума.",
+    cover: makeCover("Цифровой минимализм", "Кэл Ньюпорт", "#475569", "#1E293B", "#CBD5E1")
   },
   {
     id: 5,
-    title: "Династия",
-    year: 2026,
-    genre: "Драма • 2 сезона",
-    type: "Сериалы",
-    tags: ["Сериалы", "Новинки"],
-    badgeText: "Сериал",
-    badgeClass: "badge--new",
-    is4k: true,
-    hasSub: true,
-    isFree: false,
-    icon: "👑",
-    desc: "Семейная сага о борьбе за управление крупным технологическим холдингом на фоне смены поколений."
+    title: "Мастер и Маргарита",
+    author: "Михаил Булгаков",
+    year: 2022,
+    category: "Художественная литература",
+    rating: "5.0",
+    badge: "Классика",
+    price: 590,
+    desc: "Бессмертный роман о любви, творчестве, добре и зле в подарочном оформлении с иллюстрациями.",
+    cover: makeCover("Мастер и Маргарита", "М. Булгаков", "#4338CA", "#1E1B4B", "#C7D2FE")
   },
   {
     id: 6,
-    title: "Отпуск на Юге",
-    year: 2025,
-    genre: "Комедия",
-    type: "Фильмы",
-    tags: ["Фильмы", "Комедии", "Популярное"],
-    badgeText: "8.5",
-    badgeClass: "badge--rating",
-    is4k: false,
-    hasSub: false,
-    isFree: true,
-    icon: "🌴",
-    desc: "Две абсолютно разные семьи по ошибке бронируют один и тот же дом у моря на две недели летнего отпуска."
+    title: "Алгоритмы. Вводный курс",
+    author: "Томас Кормен",
+    year: 2024,
+    category: "Учебная литература",
+    rating: "4.9",
+    badge: "Для учёбы",
+    price: 1190,
+    desc: "Понятное введение в структуры данных, сортировки, графы и оценку сложности алгоритмов для студентов и разработчиков.",
+    cover: makeCover("Алгоритмы. Вводный курс", "Томас Кормен", "#15803D", "#14532D", "#BBF7D0")
+  },
+  {
+    id: 7,
+    title: "Маленький принц",
+    author: "Антуан де Сент-Экзюпери",
+    year: 2023,
+    category: "Детские книги",
+    rating: "5.0",
+    badge: "С иллюстрациями",
+    price: 540,
+    desc: "Трогательная философская сказка для детей и взрослых с оригинальными акварельными рисунками автора.",
+    cover: makeCover("Маленький принц", "А. де Сент-Экзюпери", "#0284C7", "#0C4A6E", "#BAE6FD")
   }
 ];
 
-function createPosterHTML(movie) {
-  return `
-    <div class="poster-art poster-theme-${movie.id}">
-      <span class="poster-art__icon">${movie.icon}</span>
-      <span class="poster-art__label">${movie.is4k ? "4K ULTRA HD" : "FULL HD"}</span>
-    </div>
+let activeCategory = "Все";
+let searchQuery = "";
+let cartItems = 0;
+let heroIndex = 0;
+
+const booksGrid = document.getElementById("booksGrid");
+const booksCount = document.getElementById("booksCount");
+const popularList = document.getElementById("popularList");
+const cartCount = document.getElementById("cartCount");
+
+function updateHero(book) {
+  document.getElementById("heroTitle").textContent = book.title;
+  document.getElementById("heroMeta").innerHTML = `
+    <span>✍️ ${book.author}</span>
+    <span>•</span>
+    <span>${book.category}</span>
+    <span>•</span>
+    <span>★ ${book.rating}</span>
   `;
+  document.getElementById("heroDesc").textContent = book.desc;
+  document.getElementById("heroBuyBtn").textContent = `В корзину — ${book.price} ₽`;
+  document.getElementById("heroCover").src = book.cover;
 }
 
-let currentCategory = "all";
-let searchQuery = "";
-
-const postersGrid = document.getElementById("postersGrid");
-const emptyState = document.getElementById("emptyState");
-const catalogTitle = document.getElementById("catalogTitle");
-const catalogCount = document.getElementById("catalogCount");
-const searchInput = document.getElementById("searchInput");
-const clearSearchBtn = document.getElementById("clearSearchBtn");
-
-const filter4k = document.getElementById("filter4k");
-const filterSub = document.getElementById("filterSub");
-const filterFree = document.getElementById("filterFree");
-
-function renderMovies() {
-  const filtered = MOVIES.filter(movie => {
-    const matchCategory = currentCategory === "all" || movie.tags.includes(currentCategory);
-    const q = searchQuery.trim().toLowerCase();
-    const matchSearch = !q || movie.title.toLowerCase().includes(q) || movie.genre.toLowerCase().includes(q);
-    const match4k = !filter4k.checked || movie.is4k;
-    const matchSub = !filterSub.checked || movie.hasSub;
-    const matchFree = !filterFree.checked || movie.isFree;
-
-    return matchCategory && matchSearch && match4k && matchSub && matchFree;
+function renderBooks() {
+  const filtered = books.filter(book => {
+    const matchesCat = activeCategory === "Все" || book.category === activeCategory;
+    const q = searchQuery.toLowerCase().trim();
+    const matchesSearch = !q ||
+      book.title.toLowerCase().includes(q) ||
+      book.author.toLowerCase().includes(q) ||
+      book.category.toLowerCase().includes(q);
+    return matchesCat && matchesSearch;
   });
 
-  catalogCount.textContent = `Найдено: ${filtered.length}`;
-  catalogTitle.textContent = currentCategory === "all" ? "Популярные подборки" : `Категория: ${currentCategory}`;
+  booksCount.textContent = `Найдено: ${filtered.length}`;
 
   if (filtered.length === 0) {
-    postersGrid.innerHTML = "";
-    emptyState.hidden = false;
+    booksGrid.innerHTML = `<p style="grid-column: 1/-1; color: var(--text-muted); padding: 20px 0;">По вашему запросу книг не найдено.</p>`;
     return;
   }
 
-  emptyState.hidden = true;
-  postersGrid.innerHTML = filtered.map(movie => `
-    <article class="movie-card" data-id="${movie.id}">
-      <div class="movie-card__poster">
-        <span class="badge ${movie.badgeClass}">${movie.badgeText}</span>
-        ${createPosterHTML(movie)}
+  booksGrid.innerHTML = filtered.map(book => `
+    <article class="book-card">
+      <div class="book-card__poster">
+        <img src="${book.cover}" alt="${book.title}" />
+        <span class="book-card__badge">${book.badge}</span>
+        <span class="book-card__rating">★ ${book.rating}</span>
       </div>
-      <h3 class="movie-card__title">${movie.title}</h3>
-      <p class="movie-card__meta">${movie.year} • ${movie.genre}</p>
+      <h3 class="book-card__title">${book.title}</h3>
+      <div class="book-card__meta">${book.author} • ${book.year}</div>
+      <div class="book-card__footer">
+        <span class="book-card__price">${book.price} ₽</span>
+        <button type="button" class="book-card__btn" onclick="addToCart()">В корзину</button>
+      </div>
     </article>
   `).join("");
 }
 
-function setCategory(cat) {
-  currentCategory = cat;
-  document.querySelectorAll(".cat-btn").forEach(btn => {
-    btn.classList.toggle("active", btn.dataset.filter === cat);
-  });
-  document.querySelectorAll(".nav__link").forEach(link => {
-    link.classList.toggle("active", link.dataset.filter === cat || (cat === "all" && link.dataset.filter === "all"));
-  });
-  renderMovies();
-}
-
-document.querySelectorAll(".cat-btn").forEach(btn => {
-  btn.addEventListener("click", () => setCategory(btn.dataset.filter));
-});
-
-document.querySelectorAll(".nav__link").forEach(link => {
-  link.addEventListener("click", (e) => {
-    e.preventDefault();
-    setCategory(link.dataset.filter);
-  });
-});
-
-document.getElementById("logoBtn").addEventListener("click", (e) => {
-  e.preventDefault();
-  resetAll();
-});
-
-document.getElementById("searchForm").addEventListener("submit", (e) => {
-  e.preventDefault();
-  searchQuery = searchInput.value;
-  renderMovies();
-});
-
-searchInput.addEventListener("input", () => {
-  searchQuery = searchInput.value;
-  clearSearchBtn.hidden = !searchQuery;
-  renderMovies();
-});
-
-clearSearchBtn.addEventListener("click", () => {
-  searchInput.value = "";
-  searchQuery = "";
-  clearSearchBtn.hidden = true;
-  renderMovies();
-});
-
-[filter4k, filterSub, filterFree].forEach(cb => {
-  cb.addEventListener("change", renderMovies);
-});
-
-function resetAll() {
-  searchInput.value = "";
-  searchQuery = "";
-  clearSearchBtn.hidden = true;
-  filter4k.checked = false;
-  filterSub.checked = false;
-  filterFree.checked = false;
-  setCategory("all");
-}
-
-document.getElementById("resetFiltersBtn").addEventListener("click", resetAll);
-
-const modalBackdrop = document.getElementById("modalBackdrop");
-const modalBody = document.getElementById("modalBody");
-
-function openModal(html) {
-  modalBody.innerHTML = html;
-  modalBackdrop.hidden = false;
-}
-
-function closeModal() {
-  modalBackdrop.hidden = true;
-}
-
-document.getElementById("modalCloseBtn").addEventListener("click", closeModal);
-modalBackdrop.addEventListener("click", (e) => {
-  if (e.target === modalBackdrop) closeModal();
-});
-
-function openMovieModal(movie, autoplay = false) {
-  openModal(`
-    <h2 class="modal__title">${movie.title}</h2>
-    <p class="modal__meta">${movie.year} • ${movie.genre} • ${movie.is4k ? "4K HDR" : "Full HD"}</p>
-    ${autoplay ? `
-      <div class="player-stub">
-        <span style="font-size: 2rem;">▶</span>
-        <strong>Идёт воспроизведение: «${movie.title}»</strong>
+function renderSidebar() {
+  const topBooks = books.slice(0, 4);
+  popularList.innerHTML = topBooks.map((book, idx) => `
+    <li class="popular-item" onclick="selectHeroBook(${book.id})">
+      <span class="popular-item__num">${idx + 1}</span>
+      <div class="popular-item__info">
+        <strong>${book.title}</strong>
+        <span>${book.author} • ★ ${book.rating}</span>
       </div>
-    ` : ""}
-    <p class="modal__desc">${movie.desc}</p>
-    ${!autoplay ? `<button type="button" class="btn btn--primary" id="startPlayBtn">▶ Смотреть онлайн</button>` : ""}
-  `);
+    </li>
+  `).join("");
+}
 
-  const startPlayBtn = document.getElementById("startPlayBtn");
-  if (startPlayBtn) {
-    startPlayBtn.addEventListener("click", () => openMovieModal(movie, true));
+function addToCart() {
+  cartItems++;
+  cartCount.textContent = cartItems;
+}
+
+function selectHeroBook(id) {
+  const found = books.find(b => b.id === id);
+  if (found) {
+    updateHero(found);
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 }
 
-postersGrid.addEventListener("click", (e) => {
-  const card = e.target.closest(".movie-card");
-  if (!card) return;
-  const movie = MOVIES.find(m => m.id === Number(card.dataset.id));
-  if (movie) openMovieModal(movie, false);
-});
-
-document.getElementById("topList").addEventListener("click", (e) => {
-  const item = e.target.closest(".top-list__item");
-  if (!item) return;
-  const movie = MOVIES.find(m => m.id === Number(item.dataset.movieId));
-  if (movie) openMovieModal(movie, false);
-});
-
-const heroMovie = {
-  title: "Звёздный горизонт",
-  year: 2026,
-  genre: "Фантастика, Приключения",
-  is4k: true,
-  desc: "Экипаж исследовательского корабля отправляется к границе известной галактики, чтобы разгадать тайну таинственного сигнала, способного изменить будущее человечества."
-};
-
-document.getElementById("heroWatchBtn").addEventListener("click", () => openMovieModal(heroMovie, true));
-document.getElementById("heroDetailsBtn").addEventListener("click", () => openMovieModal(heroMovie, false));
-
-document.getElementById("loginBtn").addEventListener("click", () => {
-  openModal(`
-    <h2 class="modal__title">Вход в KinoStream</h2>
-    <p class="modal__desc">Войдите, чтобы сохранять фильмы в избранное и продолжать просмотр.</p>
-    <form class="login-form" id="authForm">
-      <input type="email" placeholder="Электронная почта" required>
-      <input type="password" placeholder="Пароль" required>
-      <button type="submit" class="btn btn--primary">Войти</button>
-    </form>
-  `);
-  document.getElementById("authForm").addEventListener("submit", (e) => {
-    e.preventDefault();
-    document.getElementById("loginBtn").textContent = "Профиль";
-    closeModal();
-  });
-});
-
-document.querySelectorAll(".footer__links a").forEach(link => {
-  link.addEventListener("click", (e) => {
-    e.preventDefault();
-    openModal(`
-      <h2 class="modal__title">${link.textContent}</h2>
-      <p class="modal__desc">${link.dataset.info}</p>
-    `);
-  });
-});
-
-const app = document.getElementById("app");
-const viewButtons = document.querySelectorAll(".view-btn");
-
-viewButtons.forEach(btn => {
+document.querySelectorAll(".cat-pill").forEach(btn => {
   btn.addEventListener("click", () => {
-    viewButtons.forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".cat-pill").forEach(b => b.classList.remove("active"));
     btn.classList.add("active");
+    activeCategory = btn.dataset.category;
+    document.getElementById("catalogTitle").textContent =
+      activeCategory === "Все" ? "Новинки и популярное" : activeCategory;
+    renderBooks();
+  });
+});
 
-    app.classList.remove("force-desktop", "force-mobile");
-    const mode = btn.dataset.view;
-    if (mode === "desktop") app.classList.add("force-desktop");
-if (mode === "mobile") app.classList.add("force-mobile");
+document.getElementById("searchForm").addEventListener("submit", e => {
+  e.preventDefault();
+  searchQuery = document.getElementById("searchInput").value;
+  renderBooks();
 });
+
+document.getElementById("searchInput").addEventListener("input", e => {
+  searchQuery = e.target.value;
+  renderBooks();
 });
-renderMovies();
+
+document.getElementById("heroBuyBtn").addEventListener("click", () => {
+  addToCart();
+});
+
+document.getElementById("heroNextBtn").addEventListener("click", () => {
+  heroIndex = (heroIndex + 1) % books.length;
+  updateHero(books[heroIndex]);
+});
+
+document.getElementById("promoFilterBtn").addEventListener("click", () => {
+  document.querySelector('[data-category="Саморазвитие"]').click();
+});
+
+const btnDesktop = document.getElementById("btnDesktop");
+const btnMobile = document.getElementById("btnMobile");
+
+btnDesktop.addEventListener("click", () => {
+  document.body.classList.remove("force-mobile");
+  document.body.classList.add("force-desktop");
+  btnDesktop.classList.add("active");
+  btnMobile.classList.remove("active");
+});
+
+btnMobile.addEventListener("click", () => {
+  document.body.classList.remove("force-desktop");
+  document.body.classList.add("force-mobile");
+  btnMobile.classList.add("active");
+  btnDesktop.classList.remove("active");
+});
+
+// Инициализация
+updateHero(books[0]);
+renderBooks();
+renderSidebar();
