@@ -8,15 +8,54 @@
 </head>
 <body>
 
-  <!-- Шапка -->
+  <!-- ШАПКА САЙТА (HEADER) -->
   <header class="header">
     <div class="container header__inner">
-      <a href="#" class="logo">StyleShop</a>
-      <input type="text" class="search" id="searchInput" placeholder="Поиск одежды...">
+      <!-- Логотип с иконкой вешалки и слоганом -->
+      <a href="#" class="logo">
+        <svg class="logo__icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 7a2 2 0 1 0-2-2c0 1.5 2 2 2 3.5V10"/>
+          <path d="M3 18.5a1.5 1.5 0 0 1-.8-2.8l8.8-5.2a2 2 0 0 1 2 0l8.8 5.2a1.5 1.5 0 0 1-.8 2.8H3Z"/>
+        </svg>
+        <div class="logo__text">
+          <span class="logo__title">StyleShop</span>
+          <span class="logo__subtitle">Стиль в твоём ритме</span>
+        </div>
+      </a>
+
+      <!-- Навигационное меню -->
+      <nav class="nav">
+        <a href="#" class="nav__link active">Главная</a>
+        <a href="#catalog" class="nav__link">Каталог</a>
+        <a href="#new" class="nav__link">Новинки</a>
+        <a href="#sale" class="nav__link">Скидки</a>
+        <a href="#about" class="nav__link">О нас</a>
+      </nav>
+
+      <!-- Поиск с иконкой лупы -->
+      <div class="search-wrap">
+        <input type="text" class="search" id="searchInput" placeholder="Поиск товаров...">
+        <svg class="search__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"/>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+      </div>
+
+      <!-- Иконки Избранного и Корзины -->
       <div class="header__actions">
-        <a href="#favorites" class="icon-link">Избранное</a>
-        <button type="button" class="icon-link cart-trigger" id="openCart">
-          Корзина (<span id="cartCount">0</span>)
+        <a href="#favorites" class="icon-btn" aria-label="Избранное" title="Избранное">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+          </svg>
+        </a>
+
+        <button type="button" class="icon-btn cart-trigger" id="openCart" aria-label="Корзина" title="Корзина">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1"/>
+            <circle cx="20" cy="21" r="1"/>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+          </svg>
+          <span class="cart-badge" id="cartCount">0</span>
         </button>
       </div>
     </div>
@@ -76,7 +115,7 @@
               <a href="#coat" class="card__img-link">
                 <img
                   src="img/coat.jpg"
-                  onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22400%22 viewBox=%220 0 400 400%22><rect width=%22400%22 height=%22400%22 fill=%22%23fce4ec%22/><path d=%22M145 95 L180 80 L200 105 L220 80 L255 95 L290 175 L260 190 L245 145 L245 315 L155 315 L155 145 L140 190 L110 175 Z%22 fill=%22%23c2185b%22/><text x=%22200%22 y=%22360%22 font-family=%22sans-serif%22 font-size=%2220%22 font-weight=%22bold%22 fill=%22%23880e4f%22 text-anchor=%22middle%22>Пальто классическое</text></svg>';"
+                  onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://w3.org width=%22400%22 height=%22400%22 viewBox=%220 0 400 400%22><rect width=%22400%22 height=%22400%22 fill=%22%23fce4ec%22/><path d=%22M145 95 L180 80 L200 105 L220 80 L255 95 L290 175 L260 190 L245 145 L245 315 L155 315 L155 145 L140 190 L110 175 Z%22 fill=%22%23c2185b%22/><text x=%22200%22 y=%22360%22 font-family=%22sans-serif%22 font-size=%2220%22 font-weight=%22bold%22 fill=%22%23880e4f%22 text-anchor=%22middle%22>Пальто классическое</text></svg>';"
                   alt="Пальто классическое"
                 >
               </a>
@@ -104,7 +143,7 @@
               <a href="#hoodie" class="card__img-link">
                 <img
                   src="img/hoodie.jpg"
-                  onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22400%22 viewBox=%220 0 400 400%22><rect width=%22400%22 height=%22400%22 fill=%22%23e8eaf6%22/><path d=%22M150 105 Q200 75 250 105 L295 165 L265 185 L245 150 L245 295 L155 295 L155 150 L135 185 L105 165 Z%22 fill=%22%233f51b5%22/><text x=%22200%22 y=%22360%22 font-family=%22sans-serif%22 font-size=%2220%22 font-weight=%22bold%22 fill=%22%231a237e%22 text-anchor=%22middle%22>Худи оверсайз</text></svg>';"
+                  onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://w3.org width=%22400%22 height=%22400%22 viewBox=%220 0 400 400%22><rect width=%22400%22 height=%22400%22 fill=%22%23e8eaf6%22/><path d=%22M150 105 Q200 75 250 105 L295 165 L265 185 L245 150 L245 295 L155 295 L155 150 L135 185 L105 165 Z%22 fill=%22%233f51b5%22/><text x=%22200%22 y=%22360%22 font-family=%22sans-serif%22 font-size=%2220%22 font-weight=%22bold%22 fill=%22%231a237e%22 text-anchor=%22middle%22>Худи оверсайз</text></svg>';"
                   alt="Худи оверсайз"
                 >
               </a>
@@ -131,7 +170,7 @@
               <a href="#dress" class="card__img-link">
                 <img
                   src="img/dress.jpg"
-                  onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22400%22 viewBox=%220 0 400 400%22><rect width=%22400%22 height=%22400%22 fill=%22%23f3e5f5%22/><path d=%22M165 95 L180 135 L220 135 L235 95 L245 105 L230 165 L275 310 L125 310 L170 165 L155 105 Z%22 fill=%22%238e24aa%22/><text x=%22200%22 y=%22360%22 font-family=%22sans-serif%22 font-size=%2220%22 font-weight=%22bold%22 fill=%22%234a148c%22 text-anchor=%22middle%22>Платье вечернее</text></svg>';"
+                  onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://w3.org width=%22400%22 height=%22400%22 viewBox=%220 0 400 400%22><rect width=%22400%22 height=%22400%22 fill=%22%23f3e5f5%22/><path d=%22M165 95 L180 135 L220 135 L235 95 L245 105 L230 165 L275 310 L125 310 L170 165 L155 105 Z%22 fill=%22%238e24aa%22/><text x=%22200%22 y=%22360%22 font-family=%22sans-serif%22 font-size=%2220%22 font-weight=%22bold%22 fill=%22%234a148c%22 text-anchor=%22middle%22>Платье вечернее</text></svg>';"
                   alt="Платье вечернее"
                 >
               </a>
@@ -157,6 +196,87 @@
       </section>
     </div>
   </main>
+
+  <!-- ПОДВАЛ САЙТА (FOOTER) -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <!-- Колонка 1: Логотип и слоган -->
+        <div class="footer__brand">
+          <a href="#" class="logo">
+            <svg class="logo__icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 7a2 2 0 1 0-2-2c0 1.5 2 2 2 3.5V10"/>
+              <path d="M3 18.5a1.5 1.5 0 0 1-.8-2.8l8.8-5.2a2 2 0 0 1 2 0l8.8 5.2a1.5 1.5 0 0 1-.8 2.8H3Z"/>
+            </svg>
+            <div class="logo__text">
+              <span class="logo__title">StyleShop</span>
+              <span class="logo__subtitle">Стиль в твоём ритме</span>
+            </div>
+          </a>
+        </div>
+
+        <!-- Колонка 2: Покупателям -->
+        <div class="footer__col">
+          <h4 class="footer__title">Покупателям</h4>
+          <ul class="footer__list">
+            <li><a href="#">Доставка</a></li>
+            <li><a href="#">Оплата</a></li>
+            <li><a href="#">Возврат</a></li>
+            <li><a href="#">Частые вопросы</a></li>
+          </ul>
+        </div>
+
+        <!-- Колонка 3: О компании -->
+        <div class="footer__col">
+          <h4 class="footer__title">О компании</h4>
+          <ul class="footer__list">
+            <li><a href="#">О нас</a></li>
+            <li><a href="#">Блог</a></li>
+            <li><a href="#">Вакансии</a></li>
+            <li><a href="#">Контакты</a></li>
+          </ul>
+        </div>
+
+        <!-- Колонка 4: Мы в соцсетях -->
+        <div class="footer__col">
+          <h4 class="footer__title">Мы в соцсетях</h4>
+          <div class="socials">
+            <a href="#" class="social-link" aria-label="VK">VK</a>
+            <a href="#" class="social-link" aria-label="Telegram">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M21.5 3.5L2.5 10.8c-1.3.5-1.3 1.3-.2 1.6l4.9 1.5 11.3-7.1c.5-.3 1-.1.6.2l-9.2 8.3-.3 5c.5 0 .7-.2 1-.5l2.4-2.3 5 3.7c.9.5 1.6.2 1.8-.9l3.2-15.1c.3-1.3-.5-1.9-1.5-1.5z"/>
+              </svg>
+            </a>
+            <a href="#" class="social-link" aria-label="YouTube">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/>
+              </svg>
+            </a>
+            <a href="#" class="social-link" aria-label="OK">OK</a>
+          </div>
+        </div>
+
+        <!-- Колонка 5: Подписка на новости -->
+        <div class="footer__col footer__subscribe">
+          <h4 class="footer__title">Подпишитесь на новости</h4>
+          <p class="footer__desc">Будьте в курсе акций и новинок</p>
+          <form class="subscribe-form" onsubmit="event.preventDefault(); alert('Вы подписались на рассылку!'); this.reset();">
+            <input type="email" class="subscribe-input" placeholder="Ваш email" required>
+            <button type="submit" class="btn btn--primary subscribe-btn">Подписаться</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Нижняя полоса футера -->
+      <div class="footer__bottom">
+        <p class="footer__copy">© 2025 StyleShop. Все права защищены.</p>
+        <div class="footer__legal">
+          <a href="#">Политика конфиденциальности</a>
+          <a href="#">Пользовательское соглашение</a>
+        </div>
+      </div>
+    </div>
+  </footer>
 
   <!-- Модальное окно корзины -->
   <div class="cart-modal" id="cartModal">
