@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Онлайн-кинотеатр — KinoStream</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="page-wrapper" id="app">
+    
+    <!-- Header -->
+    <header class="header">
+      <div class="container header__inner">
+        <a href="#" class="logo" id="logoBtn">🎬 Kino<span>Stream</span></a>
+
+        <nav class="nav">
+          <a href="#" class="nav__link active" data-filter="all">Главная</a>
+          <a href="#" class="nav__link" data-filter="Фильмы">Фильмы</a>
+          <a href="#" class="nav__link" data-filter="Сериалы">Сериалы</a>
+          <a href="#" class="nav__link" data-filter="Популярное">Подборки</a>
+        </nav>
+
+        <div class="header__controls">
+          <div class="view-switcher" title="Переключить режим отображения">
+            <button type="button" class="view-btn active" data-view="auto">Auto</button>
+            <button type="button" class="view-btn" data-view="desktop">Desktop</button>
+            <button type="button" class="view-btn" data-view="mobile">Mobile</button>
+          </div>
+          <button type="button" class="btn-login" id="loginBtn">Войти</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Строка поиска -->
+    <section class="search-section">
+      <div class="container">
+        <form class="search-form" id="searchForm">
+          <input type="text" id="searchInput" class="search-input" placeholder="Поиск фильмов, сериалов, жанров...">
+          <button type="button" id="clearSearchBtn" class="clear-btn" title="Очистить" hidden>✕</button>
+          <button type="submit" class="search-btn">Найти</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Основное содержимое -->
+    <main class="container main-content">
+
+      <!-- Hero-блок -->
+      <section class="hero">
+        <div class="hero__info">
+          <span class="hero__badge">Премьера сезона • 4K HDR</span>
+          <h1 class="hero__title">Звёздный горизонт</h1>
+          <p class="hero__meta">2026 • Фантастика, Приключения • 2 ч 18 мин • Рейтинг 8.9</p>
+          <p class="hero__desc">
+            Экипаж исследовательского корабля отправляется к границе известной галактики, чтобы разгадать тайну таинственного сигнала, способного изменить будущее человечества.
+          </p>
+          <div class="hero__actions">
+            <button type="button" class="btn btn--primary" id="heroWatchBtn">▶ Смотреть</button>
+            <button type="button" class="btn btn--secondary" id="heroDetailsBtn">Подробнее</button>
+          </div>
+        </div>
+        <div class="hero__poster-wrap">
+          <svg class="hero__img" viewBox="0 0 800 480" xmlns="http://w3.org">
+            <defs>
+              <linearGradient id="spaceBg" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#090d16"/>
+                <stop offset="55%" stop-color="#172554"/>
+                <stop offset="100%" stop-color="#0284c7"/>
+              </linearGradient>
+              <radialGradient id="planetGlow" cx="72%" cy="42%" r="38%">
+                <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.9"/>
+                <stop offset="55%" stop-color="#0369a1" stop-opacity="0.6"/>
+                <stop offset="100%" stop-color="#090d16" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="800" height="480" fill="url(#spaceBg)"/>
+            <circle cx="570" cy="200" r="185" fill="url(#planetGlow)"/>
+            <circle cx="570" cy="200" r="115" fill="#0f172a" stroke="#38bdf8" stroke-width="2" stroke-opacity="0.5"/>
+            <ellipse cx="570" cy="205" rx="190" ry="34" fill="none" stroke="#bae6fd" stroke-width="3" stroke-opacity="0.55" transform="rotate(-14 570 205)"/>
+            <circle cx="120" cy="80" r="2" fill="#fff" opacity="0.8"/>
+            <circle cx="240" cy="140" r="1.5" fill="#fff" opacity="0.6"/>
+            <circle cx="350" cy="65" r="2.5" fill="#bae6fd" opacity="0.9"/>
+            <circle cx="430" cy="310" r="2" fill="#fff" opacity="0.7"/>
+            <circle cx="180" cy="350" r="2" fill="#fff" opacity="0.5"/>
+            <circle cx="710" cy="95" r="2" fill="#fff" opacity="0.8"/>
+            <polygon points="150,330 265,280 235,345 190,340" fill="#e2e8f0"/>
+            <polygon points="265,280 315,268 235,345" fill="#38bdf8"/>
+            <line x1="60" y1="365" x2="170" y2="332" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" opacity="0.8"/>
+            <text x="48" y="425" fill="#ffffff" font-family="sans-serif" font-size="34" font-weight="800" letter-spacing="3">ЗВЁЗДНЫЙ ГОРИЗОНТ</text>
+            <text x="50" y="452" fill="#7dd3fc" font-family="sans-serif" font-size="14" font-weight="600" letter-spacing="2">IMAX • DOLBY ATMOS • 2026</text>
+          </svg>
+        </div>
+      </section>
+
+      <!-- Панель категорий -->
+      <section class="categories" id="categoriesBar">
+        <button type="button" class="cat-btn active" data-filter="all">Все</button>
+        <button type="button" class="cat-btn" data-filter="Фильмы">Фильмы</button>
+        <button type="button" class="cat-btn" data-filter="Сериалы">Сериалы</button>
+        <button type="button" class="cat-btn" data-filter="Новинки">Новинки</button>
+        <button type="button" class="cat-btn" data-filter="Популярное">Популярное</button>
+        <button type="button" class="cat-btn" data-filter="Комедии">Комедии</button>
+        <button type="button" class="cat-btn" data-filter="Боевики">Боевики</button>
+        <button type="button" class="cat-btn" data-filter="Фантастика">Фантастика</button>
+      </section>
+
+      <!-- Сетка: Основной каталог + Боковой блок -->
+      <div class="catalog-layout">
+        
+        <!-- Основной каталог постеров -->
+        <section class="catalog">
+          <div class="catalog__header">
+            <h2 class="section-title" id="catalogTitle">Популярные подборки</h2>
+            <span class="catalog__count" id="catalogCount">Найдено: 6</span>
+          </div>
+          
+          <div class="posters-grid" id="postersGrid"></div>
+          <div class="empty-state" id="emptyState" hidden>
+            <p>По вашему запросу ничего не найдено.</p>
+            <button type="button" class="btn btn--secondary" id="resetFiltersBtn">Сбросить фильтры</button>
+          </div>
+        </section>
+
+        <!-- Боковой информационный блок -->
+        <aside class="sidebar">
+          <div class="sidebar-card">
+            <h3 class="sidebar__title">🔥 Сейчас популярно</h3>
+            <ul class="top-list" id="topList">
+              <li class="top-list__item" data-movie-id="1">
+                <span class="top-list__num">1</span>
+                <div>
+                  <div class="top-list__name">Тень города</div>
+                  <div class="top-list__sub">Триллер • 8.7</div>
+                </div>
+              </li>
+              <li class="top-list__item" data-movie-id="2">
+                <span class="top-list__num">2</span>
+                <div>
+                  <div class="top-list__name">Код времени</div>
+                  <div class="top-list__sub">Фантастика • 8.9</div>
+                </div>
+              </li>
+              <li class="top-list__item" data-movie-id="3">
+                <span class="top-list__num">3</span>
+                <div>
+                  <div class="top-list__name">Лесной рубеж</div>
+                  <div class="top-list__sub">Драма • 9.1</div>
+                </div>
+              </li>
+              <li class="top-list__item" data-movie-id="6">
+                <span class="top-list__num">4</span>
+                <div>
+                  <div class="top-list__name">Отпуск на Юге</div>
+                  <div class="top-list__sub">Комедия • 8.5</div>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="sidebar-card">
+            <h3 class="sidebar__title">Быстрые фильтры</h3>
+            <div class="filter-tags">
+              <label class="filter-check"><input type="checkbox" id="filter4k"> Только в 4K</label>
+              <label class="filter-check"><input type="checkbox" id="filterSub"> С субтитрами</label>
+              <label class="filter-check"><input type="checkbox" id="filterFree"> Бесплатно по подписке</label>
+            </div>
+          </div>
+        </aside>
+
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container footer__inner">
+        <span>© 2026 KinoStream. Все права защищены.</span>
+        <div class="footer__links">
+          <a href="#" data-info="О сервисе: онлайн-кинотеатр с подборками фильмов и сериалов в высоком качестве.">О сервисе</a>
+          <a href="#" data-info="Служба поддержки работает круглосуточно: support@kinostream.ru">Поддержка</a>
+          <a href="#" data-info="Пользовательское соглашение и политика конфиденциальности.">Соглашение</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Модальное окно -->
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true">
+      <button type="button" class="modal__close" id="modalCloseBtn">✕</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
