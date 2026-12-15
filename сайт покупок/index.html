@@ -8,12 +8,13 @@
 </head>
 <body>
 
+  <!-- Шапка -->
   <header class="header">
     <div class="container header__inner">
       <a href="#" class="logo">StyleShop</a>
-      <input type="search" class="search" placeholder="Поиск товаров...">
+      <input type="text" class="search" id="searchInput" placeholder="Поиск одежды...">
       <div class="header__actions">
-        <a href="#" class="icon-link">Избранное</a>
+        <a href="#favorites" class="icon-link">Избранное</a>
         <button type="button" class="icon-link cart-trigger" id="openCart">
           Корзина (<span id="cartCount">0</span>)
         </button>
@@ -22,19 +23,17 @@
   </header>
 
   <main class="container">
-    <!-- Баннер -->
+    <!-- Главный баннер -->
     <section class="hero">
-      <div class="hero__content">
-        <span class="hero__tag">Новинка сезона</span>
-        <h1>Стиль, который вдохновляет</h1>
-        <p>Современная одежда для ярких людей</p>
-        <a href="#catalog" class="btn btn--primary">Смотреть коллекцию →</a>
-      </div>
+      <span class="hero__tag">Новинка сезона</span>
+      <h1>Стиль, который вдохновляет</h1>
+      <p>Современная одежда для ярких людей</p>
+      <a href="#catalog" class="btn btn--primary">Смотреть коллекцию →</a>
     </section>
 
-    <!-- Основной блок: фильтры + каталог -->
+    <!-- Каталог -->
     <div class="catalog-layout" id="catalog">
-      <!-- Боковая панель фильтров -->
+      <!-- Сайдбар с фильтрами -->
       <aside class="sidebar">
         <h3>Категории</h3>
         <ul class="category-list">
@@ -47,8 +46,8 @@
         <div class="filter-group">
           <h4>Цена, ₽</h4>
           <div class="price-inputs">
-            <input type="number" value="1000" aria-label="Минимальная цена">
-            <input type="number" value="15000" aria-label="Максимальная цена">
+            <input type="number" placeholder="1000" value="1000">
+            <input type="number" placeholder="15000" value="15000">
           </div>
         </div>
 
@@ -66,16 +65,20 @@
         <button type="button" class="btn btn--ghost btn--full">Сбросить</button>
       </aside>
 
-      <!-- Сетка товаров -->
+      <!-- Популярные товары -->
       <section class="products">
         <h2>Популярные товары</h2>
         <div class="products__grid">
 
-          <!-- Карточка 1 -->
+          <!-- Карточка 1: Пальто классическое -->
           <article class="card" data-discount="-20%">
             <div class="card__img-wrap">
-              <a href="#product-1" class="card__img-link">
-                <img src="https://unsplash.com" alt="Пальто классическое">
+              <a href="#coat" class="card__img-link">
+                <img
+                  src="img/coat.jpg"
+                  onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22400%22 viewBox=%220 0 400 400%22><rect width=%22400%22 height=%22400%22 fill=%22%23fce4ec%22/><path d=%22M145 95 L180 80 L200 105 L220 80 L255 95 L290 175 L260 190 L245 145 L245 315 L155 315 L155 145 L140 190 L110 175 Z%22 fill=%22%23c2185b%22/><text x=%22200%22 y=%22360%22 font-family=%22sans-serif%22 font-size=%2220%22 font-weight=%22bold%22 fill=%22%23880e4f%22 text-anchor=%22middle%22>Пальто классическое</text></svg>';"
+                  alt="Пальто классическое"
+                >
               </a>
             </div>
             <div class="card__body">
@@ -84,15 +87,26 @@
                 <span class="price-new">6 990 ₽</span>
                 <span class="price-old">8 700 ₽</span>
               </div>
-              <button type="button" class="btn btn--card" data-name="Пальто классическое" data-price="6990">В корзину</button>
+              <button
+                type="button"
+                class="btn btn--card"
+                data-name="Пальто классическое"
+                data-price="6990"
+              >
+                В корзину
+              </button>
             </div>
           </article>
 
-          <!-- Карточка 2 -->
+          <!-- Карточка 2: Худи оверсайз -->
           <article class="card">
             <div class="card__img-wrap">
-              <a href="#product-2" class="card__img-link">
-                <img src="https://unsplash.com" alt="Худи оверсайз">
+              <a href="#hoodie" class="card__img-link">
+                <img
+                  src="img/hoodie.jpg"
+                  onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22400%22 viewBox=%220 0 400 400%22><rect width=%22400%22 height=%22400%22 fill=%22%23e8eaf6%22/><path d=%22M150 105 Q200 75 250 105 L295 165 L265 185 L245 150 L245 295 L155 295 L155 150 L135 185 L105 165 Z%22 fill=%22%233f51b5%22/><text x=%22200%22 y=%22360%22 font-family=%22sans-serif%22 font-size=%2220%22 font-weight=%22bold%22 fill=%22%231a237e%22 text-anchor=%22middle%22>Худи оверсайз</text></svg>';"
+                  alt="Худи оверсайз"
+                >
               </a>
             </div>
             <div class="card__body">
@@ -100,15 +114,26 @@
               <div class="card__prices">
                 <span class="price-new">3 190 ₽</span>
               </div>
-              <button type="button" class="btn btn--card" data-name="Худи оверсайз" data-price="3190">В корзину</button>
+              <button
+                type="button"
+                class="btn btn--card"
+                data-name="Худи оверсайз"
+                data-price="3190"
+              >
+                В корзину
+              </button>
             </div>
           </article>
 
-          <!-- Карточка 3 -->
+          <!-- Карточка 3: Платье вечернее -->
           <article class="card" data-discount="-15%">
             <div class="card__img-wrap">
-              <a href="#product-3" class="card__img-link">
-                <img src="https://unsplash.com" alt="Платье вечернее">
+              <a href="#dress" class="card__img-link">
+                <img
+                  src="img/dress.jpg"
+                  onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22400%22 viewBox=%220 0 400 400%22><rect width=%22400%22 height=%22400%22 fill=%22%23f3e5f5%22/><path d=%22M165 95 L180 135 L220 135 L235 95 L245 105 L230 165 L275 310 L125 310 L170 165 L155 105 Z%22 fill=%22%238e24aa%22/><text x=%22200%22 y=%22360%22 font-family=%22sans-serif%22 font-size=%2220%22 font-weight=%22bold%22 fill=%22%234a148c%22 text-anchor=%22middle%22>Платье вечернее</text></svg>';"
+                  alt="Платье вечернее"
+                >
               </a>
             </div>
             <div class="card__body">
@@ -117,7 +142,14 @@
                 <span class="price-new">4 990 ₽</span>
                 <span class="price-old">5 890 ₽</span>
               </div>
-              <button type="button" class="btn btn--card" data-name="Платье вечернее" data-price="4990">В корзину</button>
+              <button
+                type="button"
+                class="btn btn--card"
+                data-name="Платье вечернее"
+                data-price="4990"
+              >
+                В корзину
+              </button>
             </div>
           </article>
 
@@ -131,19 +163,23 @@
     <div class="cart-modal__content">
       <div class="cart-modal__header">
         <h3>Ваша корзина</h3>
-        <button type="button" class="close-btn" id="closeCart">&times;</button>
+        <button type="button" class="close-btn" id="closeCart">×</button>
       </div>
       <div class="cart-modal__items" id="cartItems">
         <p class="empty-msg">Корзина пока пуста</p>
       </div>
       <div class="cart-modal__footer">
-        <div class="cart-total">Итого: <span id="cartTotal">0</span> ₽</div>
-        <button type="button" class="btn btn--primary btn--full" id="checkoutBtn">Оформить заказ</button>
+        <div class="cart-total">
+          <span>Итого:</span>
+          <span><span id="cartTotal">0</span> ₽</span>
+        </div>
+        <button type="button" class="btn btn--primary btn--full" id="checkoutBtn">
+          Оформить заказ
+        </button>
       </div>
     </div>
   </div>
 
-  <!-- Подключаем логику корзины -->
   <script src="script.js"></script>
 </body>
 </html>
