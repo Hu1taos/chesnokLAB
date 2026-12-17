@@ -51,7 +51,7 @@ body {
 }
 
 .header__inner {
-  display: flex;
+  display: grid;
   justify-content: space-between;
   align-items: center;
   gap: 16px;
