@@ -24,17 +24,27 @@ body {
   transition: background-color 0.25s ease;
 }
 
-.container {
+/* Единая ширина для шапки, основного контейнера и подвала на Desktop */
+.header,
+.container,
+.footer {
   max-width: 1240px;
-  margin: 0 auto;
-  padding: 0 20px;
+  margin-left: auto;
+  margin-right: auto;
   transition: max-width 0.3s ease;
+}
+
+.container {
+  padding: 0 20px;
 }
 
 /* 1. HEADER (Flexbox) */
 .header {
   background: var(--bg-card);
   border-bottom: 1px solid var(--border);
+  border-left: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  border-radius: 0 0 var(--radius) var(--radius);
   position: sticky;
   top: 0;
   z-index: 100;
@@ -46,8 +56,6 @@ body {
   align-items: center;
   gap: 16px;
   padding: 14px 20px;
-  max-width: 1240px;
-  margin: 0 auto;
   flex-wrap: wrap;
 }
 
@@ -561,20 +569,18 @@ body {
 }
 
 .promo-card h4 {
-  font-size: 17px;
-  margin-bottom: 6px;
+font-size: 17px;
+margin-bottom: 6px;
 }
-
 .promo-card p {
-  font-size: 13px;
-  color: #CBD5E1;
-  margin-bottom: 14px;
+font-size: 13px;
+color: #CBD5E1;
+margin-bottom: 14px;
 }
-
 .promo-card button {
-  width: 100%;
-  background: var(--primary);
-  color: #fff;
+width: 100%;
+background: var(--primary);
+color: #fff;
 border: none;
 padding: 10px;
 border-radius: 9px;
@@ -586,6 +592,9 @@ cursor: pointer;
 margin-top: 40px;
 background: var(--bg-card);
 border-top: 1px solid var(--border);
+border-left: 1px solid var(--border);
+border-right: 1px solid var(--border);
+border-radius: var(--radius) var(--radius) 0 0;
 padding: 24px 0;
 }
 .footer__inner {
@@ -632,51 +641,44 @@ grid-template-columns: 1fr;
 body.force-mobile .header,
 body.force-mobile .footer,
 body.force-mobile .container {
-  max-width: 430px;
-  margin-left: auto;
-  margin-right: auto;
-  border-left: 1px solid var(--border);
-  border-right: 1px solid var(--border);
+max-width: 430px;
+margin-left: auto;
+margin-right: auto;
+border-left: 1px solid var(--border);
+border-right: 1px solid var(--border);
 }
-
 body.force-mobile .container {
-  background: var(--bg-page);
-  padding-bottom: 24px;
+background: var(--bg-page);
+padding-bottom: 24px;
 }
-
 body.force-mobile .header__inner {
-  padding: 12px 16px;
-  gap: 10px;
+padding: 12px 16px;
+gap: 10px;
 }
-
 body.force-mobile .nav {
-  display: none;
+display: none;
 }
-
 body.force-mobile .hero {
-  grid-template-columns: 1fr;
-  padding: 20px;
+grid-template-columns: 1fr;
+padding: 20px;
 }
-
 body.force-mobile .hero__title {
-  font-size: 24px;
+font-size: 24px;
 }
-
 body.force-mobile .hero__cover-wrap {
-  width: 150px;
-  transform: none;
+width: 150px;
+transform: none;
 }
-
 body.force-mobile .content-layout {
-  grid-template-columns: 1fr;
+grid-template-columns: 1fr;
 }
-
 body.force-mobile .books-grid {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 12px;
 }
-
 /* Принудительный режим Desktop */
+body.force-desktop .header,
+body.force-desktop .footer,
 body.force-desktop .container {
 max-width: 1240px;
 }
