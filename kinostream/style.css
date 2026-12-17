@@ -21,31 +21,31 @@ body {
   background-color: var(--bg-page);
   color: var(--text-main);
   line-height: 1.5;
-  transition: background-color 0.25s ease;
+  padding: 0 20px;
 }
 
-/* Единая ширина и отступы для шапки, контейнера и подвала */
+/* Единая ширина для шапки, контента и подвала (строго по сетке) */
 .header,
 .container,
 .footer {
   width: 100%;
-  max-width: 1240px;
+  max-width: 1200px;
   margin-left: auto;
   margin-right: auto;
   transition: max-width 0.3s ease;
 }
 
 .container {
-  padding: 0 20px;
+  padding: 0;
 }
 
-/* 1. HEADER (Flexbox) */
+/* 1. HEADER */
 .header {
   background: var(--bg-card);
-  border-bottom: 1px solid var(--border);
-  border-left: 1px solid var(--border);
-  border-right: 1px solid var(--border);
+  border: 1px solid var(--border);
+  border-top: none;
   border-radius: 0 0 var(--radius) var(--radius);
+  box-shadow: var(--shadow);
   position: sticky;
   top: 0;
   z-index: 100;
@@ -56,7 +56,7 @@ body {
   justify-content: space-between;
   align-items: center;
   gap: 16px;
-  padding: 14px 20px;
+  padding: 14px 24px;
   flex-wrap: wrap;
 }
 
@@ -162,7 +162,7 @@ body {
   border-radius: 99px;
 }
 
-/* 2. СТРОКА ПОИСКА (Flexbox) */
+/* 2. ПОИСК */
 .search-section {
   margin-top: 20px;
 }
@@ -172,7 +172,7 @@ body {
   align-items: center;
   gap: 12px;
   background: var(--bg-card);
-  padding: 10px 14px;
+  padding: 10px 16px;
   border-radius: var(--radius);
   box-shadow: var(--shadow);
   border: 1px solid var(--border);
@@ -205,7 +205,7 @@ body {
   background: var(--primary-hover);
 }
 
-/* 3. HERO-БЛОК (CSS Grid) */
+/* 3. HERO-БЛОК */
 .hero {
   margin-top: 20px;
   background: linear-gradient(135deg, #E8F5E9 0%, #FFFFFF 60%, #F1F8E9 100%);
@@ -321,7 +321,7 @@ body {
   display: block;
 }
 
-/* 4. ПАНЕЛЬ КАТЕГОРИЙ (Flexbox) */
+/* 4. ПАНЕЛЬ КАТЕГОРИЙ */
 .categories-section {
   margin-top: 22px;
 }
@@ -357,7 +357,7 @@ body {
   color: #fff;
 }
 
-/* 5. ОСНОВНАЯ ОБЛАСТЬ: КАТАЛОГ + БОКОВОЙ БЛОК (CSS Grid) */
+/* 5. ОСНОВНАЯ ОБЛАСТЬ */
 .content-layout {
   margin-top: 24px;
   display: grid;
@@ -383,7 +383,6 @@ body {
   color: var(--text-muted);
 }
 
-/* Сетка карточек книг (CSS Grid) */
 .books-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -492,7 +491,7 @@ body {
   background: var(--primary-hover);
 }
 
-/* 6. БОКОВОЙ ИНФОРМАЦИОННЫЙ БЛОК */
+/* 6. БОКОВОЙ БЛОК */
 .sidebar {
   display: flex;
   flex-direction: column;
@@ -570,16 +569,18 @@ body {
 }
 
 .promo-card h4 {
-font-size: 17px;
-margin-bottom: 6px;
+  font-size: 17px;
+  margin-bottom: 6px;
 }
+
 .promo-card p {
-font-size: 13px;
-color: #CBD5E1;
-margin-bottom: 14px;
+  font-size: 13px;
+  color: #CBD5E1;
+  margin-bottom: 14px;
 }
+
 .promo-card button {
-width: 100%;
+  width: 100%;
 background: var(--primary);
 color: #fff;
 border: none;
@@ -588,19 +589,15 @@ border-radius: 9px;
 font-weight: 600;
 cursor: pointer;
 }
-/* FOOTER */
+/* 7. FOOTER */
 .footer {
 margin-top: 40px;
 background: var(--bg-card);
-border-top: 1px solid var(--border);
-border-left: 1px solid var(--border);
-border-right: 1px solid var(--border);
+border: 1px solid var(--border);
+border-bottom: none;
 border-radius: var(--radius) var(--radius) 0 0;
-padding: 20px;
-}
-.footer .container {
-padding: 0;
-max-width: 100%;
+box-shadow: var(--shadow);
+padding: 20px 24px;
 }
 .footer__inner {
 display: flex;
@@ -611,10 +608,11 @@ gap: 16px;
 font-size: 14px;
 color: var(--text-muted);
 }
-/* =========================================================
-АДАПТИВНОСТЬ (Media Query <= 768px + Ручной режим Mobile)
-========================================================= */
+/* АДАПТИВНОСТЬ */
 @media (max-width: 768px) {
+body {
+padding: 0 12px;
+}
 .nav {
 display: none;
 }
@@ -642,25 +640,15 @@ gap: 12px;
 grid-template-columns: 1fr;
 }
 }
-/* Принудительный режим Mobile */
+/* ПРИНУДИТЕЛЬНЫЙ РЕЖИМ MOBILE */
 body.force-mobile .header,
-body.force-mobile .footer,
-body.force-mobile .container {
-max-width: 430px;
-margin-left: auto;
-margin-right: auto;
-}
-body.force-mobile .header,
+body.force-mobile .container,
 body.force-mobile .footer {
-border-left: 1px solid var(--border);
-border-right: 1px solid var(--border);
+max-width: 430px;
 }
-body.force-mobile .container {
-padding: 0 16px 24px 16px;
-}
-body.force-mobile .header__inner {
-padding: 12px 16px;
-gap: 10px;
+body.force-mobile .header__inner,
+body.force-mobile .footer {
+padding: 14px 16px;
 }
 body.force-mobile .nav {
 display: none;
@@ -683,9 +671,9 @@ body.force-mobile .books-grid {
 grid-template-columns: repeat(2, minmax(0, 1fr));
 gap: 12px;
 }
-/* Принудительный режим Desktop */
+/* ПРИНУДИТЕЛЬНЫЙ РЕЖИМ DESKTOP */
 body.force-desktop .header,
-body.force-desktop .footer,
-body.force-desktop .container {
-max-width: 1240px;
+body.force-desktop .container,
+body.force-desktop .footer {
+max-width: 1200px;
 }
