@@ -16,15 +16,22 @@
   padding: 0;
 }
 
+html,
 body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
   background-color: var(--bg-page);
   color: var(--text-main);
   line-height: 1.5;
-  padding: 0 20px;
 }
 
-/* Единая ширина для шапки, контента и подвала (строго по сетке) */
+body {
+  padding: 0 16px;
+}
+
+/* Единая статичная ширина для шапки, основного блока и подвала */
 .header,
 .container,
 .footer {
@@ -32,11 +39,6 @@ body {
   max-width: 1200px;
   margin-left: auto;
   margin-right: auto;
-  transition: max-width 0.3s ease;
-}
-
-.container {
-  padding: 0;
 }
 
 /* 1. HEADER */
@@ -80,6 +82,7 @@ body {
   align-items: center;
   justify-content: center;
   font-size: 18px;
+  flex-shrink: 0;
 }
 
 .nav {
@@ -214,9 +217,13 @@ body {
   padding: 28px 32px;
   box-shadow: var(--shadow);
   display: grid;
-  grid-template-columns: 1.4fr 0.8fr;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.8fr);
   gap: 28px;
   align-items: center;
+}
+
+.hero__content {
+  min-width: 0;
 }
 
 .hero__badge {
@@ -301,10 +308,12 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
+  min-width: 0;
 }
 
 .hero__cover-wrap {
   width: 190px;
+  max-width: 100%;
   border-radius: 12px;
   overflow: hidden;
   box-shadow: 0 16px 32px rgba(15, 23, 42, 0.18);
@@ -343,7 +352,6 @@ body {
   font-weight: 600;
   cursor: pointer;
   transition: all 0.2s ease;
-  white-space: nowrap;
 }
 
 .cat-pill:hover {
@@ -361,9 +369,13 @@ body {
 .content-layout {
   margin-top: 24px;
   display: grid;
-  grid-template-columns: 1fr 300px;
+  grid-template-columns: minmax(0, 1fr) 300px;
   gap: 24px;
   align-items: start;
+}
+
+.catalog-area {
+  min-width: 0;
 }
 
 .section-header {
@@ -390,6 +402,7 @@ body {
 }
 
 .book-card {
+  min-width: 0;
   background: var(--bg-card);
   border-radius: var(--radius);
   border: 1px solid var(--border);
@@ -493,6 +506,7 @@ body {
 
 /* 6. БОКОВОЙ БЛОК */
 .sidebar {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 18px;
@@ -569,18 +583,16 @@ body {
 }
 
 .promo-card h4 {
-  font-size: 17px;
-  margin-bottom: 6px;
+font-size: 17px;
+margin-bottom: 6px;
 }
-
 .promo-card p {
-  font-size: 13px;
-  color: #CBD5E1;
-  margin-bottom: 14px;
+font-size: 13px;
+color: #CBD5E1;
+margin-bottom: 14px;
 }
-
 .promo-card button {
-  width: 100%;
+width: 100%;
 background: var(--primary);
 color: #fff;
 border: none;
