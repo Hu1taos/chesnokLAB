@@ -629,34 +629,53 @@ grid-template-columns: 1fr;
 }
 }
 /* Принудительный режим Mobile */
+body.force-mobile .header,
+body.force-mobile .footer,
 body.force-mobile .container {
-max-width: 430px;
-background: var(--bg-page);
-border-left: 1px solid var(--border);
-border-right: 1px solid var(--border);
-padding-bottom: 24px;
+  max-width: 430px;
+  margin-left: auto;
+  margin-right: auto;
+  border-left: 1px solid var(--border);
+  border-right: 1px solid var(--border);
 }
+
+body.force-mobile .container {
+  background: var(--bg-page);
+  padding-bottom: 24px;
+}
+
+body.force-mobile .header__inner {
+  padding: 12px 16px;
+  gap: 10px;
+}
+
 body.force-mobile .nav {
-display: none;
+  display: none;
 }
+
 body.force-mobile .hero {
-grid-template-columns: 1fr;
-padding: 20px;
+  grid-template-columns: 1fr;
+  padding: 20px;
 }
+
 body.force-mobile .hero__title {
-font-size: 24px;
+  font-size: 24px;
 }
+
 body.force-mobile .hero__cover-wrap {
-width: 150px;
-transform: none;
+  width: 150px;
+  transform: none;
 }
+
 body.force-mobile .content-layout {
-grid-template-columns: 1fr;
+  grid-template-columns: 1fr;
 }
+
 body.force-mobile .books-grid {
-grid-template-columns: repeat(2, minmax(0, 1fr));
-gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
 }
+
 /* Принудительный режим Desktop */
 body.force-desktop .container {
 max-width: 1240px;
