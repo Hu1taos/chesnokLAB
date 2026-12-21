@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StyleShop — магазин одежды</title>
+<link rel="stylesheet" href="style.css?v=3">
+<script defer src="shop.js?v=3"></script>
+</head>
+<body>
+<header class="site-header"><div class="wrap bar">
+<button class="logo" data-go="home"><svg viewBox="0 0 56 40"><path d="M22 9a6 6 0 1 1 6 6v3L3 34q-2 3 2 3h46q4 0 2-3L28 18"/></svg><span>Style<em>Shop</em><small>Стиль в твоём ритме</small></span></button>
+<nav id="menu"></nav>
+<label class="search"><i data-icon="search"></i><input id="query" type="search" placeholder="Поиск товаров..." aria-label="Поиск товаров"></label>
+<button class="tool" data-go="likes" aria-label="Избранное"><i data-icon="heart"></i><b id="likeCount"></b></button>
+<button class="tool" data-go="cart" aria-label="Корзина"><i data-icon="cart"></i><b id="count"></b></button>
+</div></header>
+<div id="store-scroll" tabindex="0" role="region" aria-label="Витрина магазина">
+<main class="wrap">
+<section class="hero">
+<div class="intro"><strong>Новинка сезона</strong>
+<h1>Стиль, который<br>вдохновляет</h1>
+<p>Современная одежда для ярких людей</p>
+<button class="primary" data-go="all">Смотреть коллекцию <span>→</span></button></div>
+<div class="script">Будь<br>собой<br>всегда! <em>♥</em></div>
+</section>
+<div class="layout" id="catalog">
+<aside><h3>Категории</h3><div id="categories"></div>
+<form id="filters"><h3>Фильтр <button type="button" data-go="reset" aria-label="Сбросить фильтр">↺</button></h3>
+<label for="price">Цена, ₽</label>
+<input type="range" min="1000" max="15000" step="100" value="15000" id="price">
+<div class="range"><span>1 000</span><output id="limit">15 000</output></div>
+<fieldset><legend>Размер</legend><div id="sizes"></div></fieldset>
+<fieldset><legend>Цвет</legend><div id="colors"></div></fieldset>
+<button class="primary">Применить фильтры</button>
+<button type="button" class="reset" data-go="reset">Сбросить все</button>
+</form></aside>
+<section class="goods"><div class="heading"><h2 id="title"></h2><button data-go="all" id="all">Смотреть все →</button></div>
+<div id="products"></div>
+<div class="promos">
+<button data-go="new">Новая<br>коллекция<small>Весна 2026</small><span>Смотреть →</span></button>
+<button data-go="sale">Скидки<br><em>до 50%</em><small>На избранные товары</small><span>К покупкам →</span></button>
+<button data-go="access">Аксессуары<small>Заверши образ</small><span>Выбрать →</span></button>
+</div>
+<div id="benefits"></div></section></div></main>
+<footer><div class="wrap"><div class="bottom"><div id="brand"></div><div id="help"></div><div id="company"></div><div id="account"></div>
+<form id="subscribe"><b>Подпишитесь на новости</b><small>Будьте в курсе акций и новинок</small><div><input type="email" placeholder="Ваш email" aria-label="Ваш email" required><button class="primary">Подписаться</button></div><small id="status"></small></form></div>
+<div class="legal">© 2026 StyleShop <button data-go="privacy">Политика конфиденциальности</button><button data-go="terms">Пользовательское соглашение</button></div></div></footer>
+</div>
+<dialog aria-labelledby="modalTitle"><button class="close" aria-label="Закрыть" data-go="close">×</button><div id="content"></div></dialog>
+<div id="toast" role="status"></div>
+</body></html>
