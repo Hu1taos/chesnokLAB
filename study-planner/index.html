@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Планировщик учебного дня</title>
+<link rel="stylesheet" href="bootstrap-icons.min.css">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<aside>
+<div class="logo"><i class="bi bi-calendar2-check"></i>Планировщик<br>учебного дня</div>
+<nav aria-label="Разделы">
+<button data-view="day"><i class="bi bi-sun"></i><span>Сегодня</span></button>
+<button data-view="week"><i class="bi bi-calendar3"></i><span>Неделя</span></button>
+<button data-view="tasks"><i class="bi bi-check2-square"></i><span>Задачи</span></button>
+<button data-view="stats"><i class="bi bi-bar-chart"></i><span>Статистика</span></button>
+</nav>
+<section id="calendar" aria-label="Календарь"></section>
+<div class="sidefoot"><i class="bi bi-laptop"></i>Сохранено в браузере</div>
+</aside>
+<header><div class="wrap">
+<div class="top"><div><h1>Мой учебный день</h1><p id="subtitle"></p></div>
+<button class="primary" id="add" aria-label="Добавить занятие"><i class="bi bi-plus-lg"></i>Добавить<span>занятие</span></button></div>
+<div class="bar"><div id="filters"></div>
+<div class="dates"><button id="prev" aria-label="Назад"><i class="bi bi-chevron-left"></i></button>
+<label class="date"><i class="bi bi-calendar4"></i><span id="dateText"></span><input id="date" type="date" aria-label="Выбрать дату" min="0001-01-01" max="9999-12-31"></label>
+<button id="next" aria-label="Вперёд"><i class="bi bi-chevron-right"></i></button></div></div>
+</div></header>
+<main><div class="wrap"><div id="list"></div><div id="summary" aria-live="polite"></div></div></main>
+<dialog id="editor" aria-labelledby="formTitle">
+<form id="entry">
+<div class="top"><h2 id="formTitle"></h2><button type="button" class="close" aria-label="Закрыть">×</button></div>
+<label>Название занятия *<input name="title" required maxlength="100" placeholder="Например, математика"></label>
+<div class="pair"><label>Дата *<input name="day" type="date" min="0001-01-01" max="9999-12-31" required></label><div class="pair"><label>Начало *<input name="start" type="time" required></label><label>Конец *<input name="end" type="time" required></label></div></div>
+<div class="pair"><label>Аудитория<input name="room" maxlength="40" placeholder="Например, 301"></label><label>Преподаватель<input name="teacher" maxlength="70" placeholder="Фамилия И. О."></label></div>
+<label>Примечание<textarea name="note" rows="3" maxlength="500" placeholder="Что подготовить к занятию?"></textarea></label>
+<label class="check"><input type="checkbox" name="done">Занятие выполнено</label>
+<div id="warning" role="alert"></div>
+<div class="buttons"><button type="button" id="remove">Удалить</button><button type="button" class="close">Отмена</button><button class="primary">Сохранить</button></div>
+</form>
+</dialog>
+<dialog id="confirm"><h2>Удалить занятие?</h2><p id="which"></p><div class="buttons"><button id="cancel">Отмена</button><button id="erase">Удалить</button></div></dialog>
+</body></html>
