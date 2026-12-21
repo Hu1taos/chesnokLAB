@@ -1,0 +1,11 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Кадр — рекомендации фильмов</title><link rel="stylesheet" href="style.css"></head>
+<body><header><button class="logo" onclick="go(0)" aria-label="Кадр, главная"><svg viewBox="0 0 42 38" width="40" height="38" fill="currentColor"><path d="M3 4Q3 0 7 2L33 17Q37 19 33 21L7 36Q3 38 3 34V26L16 19 3 12Z"/><path d="M3 15L10 19 3 23Z"/></svg>Кадр</button>
+<nav><button onclick="go(0)">Главная</button><button onclick="go(1)">Рекомендации</button><button onclick="go(2)">Мои оценки</button></nav>
+<div class="tools"><button id="people" onclick="go(5)">Профили</button><button id="search" aria-label="Поиск" onclick="go(4)"></button><button id="saved" onclick="go(3)" aria-label="Избранное"></button><button id="help" onclick="info()" aria-label="Как работает подбор">?</button></div></header>
+<div id="warning" role="status"></div><section id="panel" hidden></section><main><section id="hero"></section>
+<div class="heading"><h2></h2><label id="filter"><select aria-label="Жанр"><option value="">Все жанры</option></select></label></div>
+<div id="query" hidden><input type="search" placeholder="Название фильма или режиссёр" aria-label="Поиск фильма"></div>
+<div id="hint"></div><section id="grid"></section></main>
+<footer><span>Кадр</span><button onclick="info()">Как работают рекомендации?</button></footer>
+<dialog><button class="close" aria-label="Закрыть" onclick="modal.close()">×</button><article></article></dialog>
+<script src="movies.js"></script><script src="people.js"></script><script src="app.js"></script></body></html>
