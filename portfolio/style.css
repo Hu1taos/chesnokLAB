@@ -91,3 +91,37 @@ strong{font-size:1.32rem}
 .contact i{display:none}
 }
 @media(max-width:385px){.contact{display:none}.stat{flex-direction:column;text-align:center}.actions .btn{width:100%}}
+/* Фиксированный размер шапки */
+:root {
+    --head: 65px;
+}
+
+header {
+    position: fixed;
+    top: 0;
+    height: 65px;
+    min-height: 65px;
+    max-height: 65px;
+    padding: 0 20px;
+    z-index: 1000;
+}
+
+/* Фиксированный размер подвала */
+footer {
+    position: fixed;
+    bottom: 0;
+    left: var(--side);
+    right: 0;
+    height: 45px;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    background: white;
+    z-index: 1000;
+}
+
+/* Отступы основного содержимого */
+main {
+    padding-top: 85px;
+    padding-bottom: 65px;
+}
