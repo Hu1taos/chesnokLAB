@@ -91,37 +91,35 @@ strong{font-size:1.32rem}
 .contact i{display:none}
 }
 @media(max-width:385px){.contact{display:none}.stat{flex-direction:column;text-align:center}.actions .btn{width:100%}}
-/* Фиксированный размер шапки */
-:root {
-    --head: 65px;
-}
-
 header {
-    position: fixed;
+    position: sticky;
     top: 0;
-    height: 65px;
-    min-height: 65px;
-    max-height: 65px;
-    padding: 0 20px;
+    width: 100%;
+    max-width: 1160px;
+    margin: 0 auto;
+    background: #fff;
     z-index: 1000;
+    box-sizing: border-box;
 }
 
-/* Фиксированный размер подвала */
+header .container {
+    width: 100%;
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
 footer {
-    position: fixed;
-    bottom: 0;
-    left: var(--side);
-    right: 0;
-    height: 45px;
-    padding: 0 20px;
-    display: flex;
-    align-items: center;
-    background: white;
-    z-index: 1000;
+    width: 100%;
+    max-width: 1160px;
+    margin: 0 auto;
+    background: #111f39;
+    box-sizing: border-box;
 }
 
-/* Отступы основного содержимого */
-main {
-    padding-top: 85px;
-    padding-bottom: 65px;
+footer .container {
+    width: 100%;
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 0 24px;
 }
